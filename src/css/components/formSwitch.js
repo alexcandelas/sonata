@@ -7,12 +7,11 @@ const sharedLabelStyles = {
     'height': '100%',
     'justify-content': 'center',
     'padding': 0,
-    'pointer-events': 'none',
     'position': 'absolute',
     'top': 0,
     'transition': 'color 150ms ease-out, opacity 150ms ease-out',
     'width': '60%',
-    'z-index': 4,
+    'z-index': 0,
 };
 
 const sharedIconStyles = [
@@ -27,7 +26,7 @@ const sharedIconStyles = [
         'position': 'absolute',
         'transition': 'opacity 150ms ease-out, transform 150ms ease-out',
         'width': 'var(--form-switch-knob-size)',
-        'z-index': 1,
+        'z-index': 2,
     },
     {
         [symbols.selector]: selector => `.form-switch__input:checked ~ ${selector}`,
@@ -105,6 +104,7 @@ export const formSwitch = [
             'height': 'var(--form-switch-knob-size)',
             'transition': 'background-color 150ms ease-out, transform 150ms ease-out',
             'width': 'var(--form-switch-knob-size)',
+            'z-index': 1,
         },
         {
             [symbols.selector]: selector => `${selector}:where(:has(:checked))::after`,
@@ -118,7 +118,7 @@ export const formSwitch = [
         'opacity': 0,
         'position': 'absolute',
         'width': '100%',
-        'z-index': 2,
+        'z-index': 3,
     }],
     /**
      * A custom animation between states.
