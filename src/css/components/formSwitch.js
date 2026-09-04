@@ -34,6 +34,11 @@ const sharedIconStyles = [
     }
 ];
 
+const noMotionStyles = {
+    'animation-duration': '0s',
+    'transition': 'none',
+}
+
 const switchAnimation = `
     @keyframes form-switch-on {
         0% { transform: translateX(0); }
@@ -179,6 +184,16 @@ export const formSwitch = [
         {
             [symbols.selector]: selector => `input:where(:checked) ~ ${selector}`,
             'opacity': 1,
+        },
+    ]],
+    ['form-switch--no-motion', [
+        {
+            [symbols.selector]: selector => `
+                ${selector}::after, 
+                ${selector} .form-switch__icon-off, 
+                ${selector} .form-switch__icon-on
+            `,
+            ...noMotionStyles,
         },
     ]],
 ];
