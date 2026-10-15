@@ -126,6 +126,12 @@ export const formSwitch = [
         'z-index': 3,
     }],
     /**
+     * Validation.
+     */
+    ['form-switch--invalid', {
+        'box-shadow': '0 0 0 1px #fff, 0 0 4px 2px var(--color-red-55, colorFallback("red-55")',
+    }],
+    /**
      * A custom animation between states.
      */
     ['form-switch--off', [
