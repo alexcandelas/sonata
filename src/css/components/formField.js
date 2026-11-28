@@ -160,6 +160,20 @@ export const formField = [
         },
     ]],
     /**
+     * Dim the text that is shown inside a `select` element (the selected option)
+     * without changing the color of the `option` elements.
+     */
+    ['form-field--select-placeholder', [
+        {
+            [symbols.selector]: selector => `select${selector}`,
+            '-webkit-text-fill-color': 'color-mix(in oklab, currentColor 50%, transparent)',
+        },
+        {
+            [symbols.selector]: selector => `select${selector} :where(option)`,
+            '-webkit-text-fill-color': 'currentColor',
+        },
+    ]],
+    /**
      * Dim the text of `file` type inputs to give it the appearance
      * of a placeholder when there are no files selected.
      */
