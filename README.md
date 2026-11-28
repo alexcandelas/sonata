@@ -24,10 +24,10 @@ Sonata is a CSS framework. No JavaScript is included for components.
 
 #### 1. Install Sonata
 ```bash
-npm install sonatacss@0.4.0-beta.6
+npm install sonatacss@0.4.0-beta.7
 
 # or
-pnpm add sonatacss@0.4.0-beta.6
+pnpm add sonatacss@0.4.0-beta.7
 ```
 
 #### 2. Register Sonata plugin
