@@ -1,6 +1,6 @@
 # Sonata
 
-Sonata is a traditional CSS framework and UI toolkit with modern features. It provides on-demand styles to help you quickly start any web project. Built with [Lightning CSS](https://lightningcss.dev) and powered by [UnoCSS](https://unocss.dev) for dynamic class generation.
+Sonata is a CSS framework and UI toolkit that provides on-demand styles to help you quickly start any web project.
 
 Features:
 - All the included classes are generated on-demand based on your project's content.
@@ -24,7 +24,10 @@ Sonata is a CSS framework. No JavaScript is included for components.
 
 #### 1. Install Sonata
 ```bash
-npm install --save-dev sonatacss@0.4.0-beta.5
+npm install sonatacss@0.4.0-beta.6
+
+# or
+pnpm add sonatacss@0.4.0-beta.6
 ```
 
 #### 2. Register Sonata plugin
@@ -41,7 +44,7 @@ export default defineConfig({
 ```
 
 #### 3. Create a CSS entry file
-This file can be placed in any path in your project and will be the entry point for Vite. Common paths include `src/css/app.css` or `resources/css/app.css`.
+The file can be placed in any path in your project and will be the entry point for Vite. Common paths include `src/css/app.css` or `resources/css/app.css`.
 ```css
 @layer base, abstractions, components, utilities;
 
@@ -50,7 +53,7 @@ This file can be placed in any path in your project and will be the entry point 
 /* Your project imports here */
 /* @import "my-component.css" layer(components); */
 ```
-Don't forget to include the path to this file as an input in your Vite configuration.
+This file should be imported from JavaScript or registered directly as an input in your Vite configuration. Either way will work.
 
 #### 4. Add a configuration file
 Create a `sonata.config.js` file in the root of your project with the specifications and design tokens.
@@ -79,9 +82,10 @@ export default {
 #### 5. Build
 Compile your styles with Vite as usual.
 ```bash
-npm run build
-# or
+# for development
 npm run dev
+# for production
+npm run build
 ```
 
 
@@ -91,12 +95,12 @@ Sonata supports the latest stable versions of all major browsers (Chrome, Edge, 
 
 ## Acknowledgments
 
-Sonata takes inspiration from:
+Sonata is built with [Lightning CSS](https://lightningcss.dev) and powered by [UnoCSS](https://unocss.dev) for dynamic class generation.
+
+It takes inspiration from:
 - [UnoCSS](https://unocss.dev)
 - [TailwindCSS](https://tailwindcss.com/)
-- [HTML5 boilerplate](https://html5boilerplate.com)
 - [Bootstrap](https://getbootstrap.com/)
-- [BEM methodology](https://en.bem.info) by [Yandex](https://yandex.com/company/).
 
 
 ## License
