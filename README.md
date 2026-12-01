@@ -24,10 +24,10 @@ Sonata is a CSS framework. No JavaScript is included for components.
 
 #### 1. Install Sonata
 ```bash
-npm install sonatacss@0.4.0-beta.7
+npm install sonatacss
 
 # or
-pnpm add sonatacss@0.4.0-beta.7
+pnpm add sonatacss
 ```
 
 #### 2. Register Sonata plugin
@@ -50,7 +50,7 @@ The file can be placed in any path in your project and will be the entry point f
 
 @import "sonatacss";
 
-/* Your project imports here */
+/* Your global styles here */
 /* @import "my-component.css" layer(components); */
 ```
 This file should be imported from JavaScript or registered directly as an input in your Vite configuration. Either way will work.
