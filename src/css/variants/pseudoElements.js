@@ -1,4 +1,4 @@
-const pseudoElements = Object.fromEntries([
+const supportedPseudoElements = Object.fromEntries([
     'after',
     'before',
     'backdrop',
@@ -6,14 +6,14 @@ const pseudoElements = Object.fromEntries([
     ['file', 'file-selector-button'],
 ].map(s => Array.isArray(s) ? s : [s, s]));
 
-const joined = Object.keys(pseudoElements).join('|');
+const regexPattern = Object.keys(supportedPseudoElements).join('|');
+const pseudoElementsRegex = new RegExp(`^(${regexPattern}):.+$`);
 
-export default function() {
+export function pseudoElements() {
     return {
         name: 'pseudoElements',
         match(input) {
-            const regex = new RegExp(`^(${joined}):.+$`);
-            const match = input.match(regex);
+            const match = input.match(pseudoElementsRegex);
 
             if (! match) return input;
 
@@ -22,9 +22,26 @@ export default function() {
                 handle: (input, next) => {
                     return next({
                         ...input,
-                        pseudo: `${input.pseudo}::${pseudoElements[match[1]]}`,
+                        pseudo: `${input.pseudo}::${supportedPseudoElements[match[1]]}`,
                     })
                 },
+            };
+        }
+    };
+}
+
+export function marker() {
+    return {
+        name: 'marker',
+        match(matcher) {
+            const regex = new RegExp(`^(marker:).+$`);
+            const match = matcher.match(regex);
+
+            if (! match) return matcher;
+
+            return {
+                matcher: 'c-' + matcher.slice(match[1].length),
+                selector: s => [`:where(${s}) ::marker`, `${s}::marker`],
             };
         }
     };

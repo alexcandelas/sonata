@@ -5,7 +5,7 @@ import containerVariant from './css/variants/container.js';
 import motionPreference from './css/variants/motionPreference.js';
 import print from './css/variants/print.js';
 import pseudoClasses from './css/variants/pseudoClasses.js';
-import pseudoElements from './css/variants/pseudoElements.js';
+import { marker, pseudoElements } from './css/variants/pseudoElements.js';
 import root from './css/variants/root.js';
 import theme from './css/variants/theme.js';
 import { definePreset } from 'unocss';
@@ -219,6 +219,7 @@ export default definePreset(async (tokens, _ignoreList = []) => {
             breakpoints(tokens?.breakpoints ?? {}),
             children(),
             containerVariant(tokens?.breakpoints ?? {}),
+            marker(),
             motionPreference(),
             print(),
             pseudoClasses(),
