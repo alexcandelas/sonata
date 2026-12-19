@@ -205,6 +205,7 @@ export default definePreset(async (tokens, _ignoreList = []) => {
             ...await importRule('button', 'components'),
             ...await importRule('checkbox', 'components'),
             ...await importRule('choiceLabel', 'components'),
+            ...await importRule('countField', 'components'),
             ...await importRule('formControl', 'components'),
             ...await importRule('formField', 'components'),
             ...await importRule('formSwitch', 'components'),
